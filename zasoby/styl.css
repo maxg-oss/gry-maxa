@@ -1,0 +1,91 @@
+@font-face{font-family:Shantell;src:url(shantell.woff2) format("woff2");font-weight:300 800;font-display:swap}
+@font-face{font-family:Shantell;src:url(shantell-ext.woff2) format("woff2");font-weight:300 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+@font-face{font-family:Atkinson;src:url(atkinson.woff2) format("woff2");font-weight:200 800;font-display:swap}
+@font-face{font-family:Atkinson;src:url(atkinson-ext.woff2) format("woff2");font-weight:200 800;font-display:swap;unicode-range:U+0100-02BA,U+1E00-1E9F}
+
+:root{
+  color-scheme:light;
+  --papier:#fff; --olowek:#2c2a30; --kredka:#f0531c; --zmierzch:#3b2a42; --niebo:#f3d9cf;
+  --bok:max(5vw,18px);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--papier);color:var(--olowek);font:18px/1.55 Atkinson,system-ui,sans-serif;overflow-x:clip}
+img{display:block;max-width:100%;height:auto}
+h1,h2,h3,.marka,figcaption,.kartka strong{font-family:Shantell,"Comic Sans MS",cursive;text-wrap:balance}
+h1,h2,h3,p,figure{margin:0}
+a{color:inherit}
+:focus-visible{outline:3px solid var(--kredka);outline-offset:4px;border-radius:4px}
+
+header{display:flex;justify-content:space-between;align-items:center;padding:16px var(--bok);max-width:1440px;margin:auto}
+.marka{font-weight:700;font-size:23px;text-decoration:none;line-height:44px}
+.jezyk{display:flex;gap:4px}
+.jezyk button{font:600 17px/1 Atkinson,system-ui,sans-serif;min-width:48px;height:44px;border:0;border-radius:8px;background:none;color:inherit;cursor:pointer}
+.jezyk button:hover{background:#f1eff2}
+.jezyk button[aria-pressed=true]{background:var(--olowek);color:#fff}
+
+.wstep{display:grid;grid-template-columns:1.1fr 1fr;gap:clamp(28px,5vw,88px);align-items:center;max-width:1440px;margin:auto;padding:clamp(8px,2vw,28px) var(--bok) clamp(44px,6vw,88px)}
+h1{font-size:clamp(36px,5.1vw,76px);line-height:1.08;font-weight:700;letter-spacing:-.015em}
+.slowa p{font-size:clamp(18px,1.6vw,23px);max-width:31em;margin-top:14px}
+.slowa h1+p{margin-top:28px}
+.wstep figure{justify-self:end;width:min(100%,560px,64vh)}
+
+/* Suwak: szkic po lewej, gra po prawej */
+.porownanie{--x:56%;position:relative;aspect-ratio:936/1075;border-radius:6px;overflow:hidden;box-shadow:0 0 0 1px #2c2a3024}
+.porownanie img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.porownanie .szkic{clip-path:inset(0 calc(100% - var(--x)) 0 0);background:#fff}
+.uchwyt{position:absolute;top:0;bottom:0;left:var(--x);width:4px;margin-left:-2px;background:var(--kredka);pointer-events:none}
+.uchwyt::after{content:"";position:absolute;top:50%;left:50%;width:48px;height:48px;margin:-24px;border-radius:50%;background:var(--kredka) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 48 48' fill='none' stroke='%23fff' stroke-width='4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M18 16l-8 8 8 8M30 16l8 8-8 8'/%3E%3C/svg%3E")}
+.porownanie input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:ew-resize;touch-action:pan-y}
+.porownanie:has(input:focus-visible){outline:3px solid var(--kredka);outline-offset:4px}
+figcaption{display:flex;justify-content:space-between;font-weight:600;font-size:19px;padding-top:10px}
+
+.gry{position:relative;background:var(--zmierzch);color:#fff;padding:clamp(52px,6vw,88px) var(--bok) clamp(52px,7vw,104px)}
+/* Łańcuch kredką, jak na szkicu katedry */
+.lancuch{position:absolute;left:0;top:-15px;width:100%;height:30px;pointer-events:none}
+.gry>h2,#lista{max-width:1296px;margin-inline:auto}
+.gry>h2{font-size:clamp(32px,3.6vw,50px);line-height:1.1;margin-bottom:26px}
+.gra{display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(16px,2vw,28px)}
+.gra+.gra{margin-top:clamp(56px,7vw,96px)}
+.okladka{display:block;overflow:hidden;border-radius:6px;aspect-ratio:16/9;background:#241a29}
+.okladka img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.okladka:hover img{transform:scale(1.025)}
+.kartka{display:flex;flex-direction:column;background:var(--papier);color:var(--olowek);border-radius:6px;padding:18px;text-decoration:none}
+.kartka .rysunki{flex:1;min-height:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:minmax(0,1fr);gap:12px}
+.kartka .rysunki img{width:100%;height:100%;object-fit:contain}
+.kartka .rysunki img:only-child{grid-column:1/-1}
+.kartka strong{font-size:22px;line-height:1.2;padding-top:12px;text-decoration:underline;text-decoration-color:var(--kredka);text-decoration-thickness:3px;text-underline-offset:5px}
+.kartka:hover strong{color:#b93608}
+@media(min-width:821px){.kartka{height:0;min-height:100%}}
+.opis{grid-column:1/-1;display:grid;grid-template-columns:minmax(0,1.9fr) minmax(0,1fr);gap:clamp(16px,2vw,28px);align-items:start}
+.opis h3{font-size:clamp(27px,2.8vw,40px);line-height:1.12;margin-bottom:10px}
+.opis p{max-width:38em}
+.opis .uwaga{color:var(--niebo);font-size:16px;margin-top:8px}
+.graj{display:block;text-align:center;font:700 22px/1.2 Shantell,"Comic Sans MS",cursive;background:var(--kredka);color:#1d1119;border-radius:8px;padding:18px 24px;text-decoration:none}
+.graj:hover{background:#ff7340}
+.gry :focus-visible{outline-color:#fff}
+
+/* Strona ze szkicami */
+#szkice{max-width:1440px;margin:auto;padding:12px var(--bok) 88px}
+#szkice h1{font-size:clamp(34px,4.4vw,62px)}
+.pod{display:flex;flex-wrap:wrap;align-items:center;gap:14px 28px;margin:20px 0 clamp(36px,5vw,64px)}
+.pod .graj{padding:13px 24px;font-size:19px}
+.wroc{line-height:44px;text-underline-offset:4px}
+.para{padding-top:clamp(28px,4vw,52px);margin-top:clamp(28px,4vw,52px);border-top:3px solid var(--kredka)}
+.para:first-of-type{border:0;margin:0;padding:0}
+.para h2{font-size:clamp(25px,2.7vw,38px);line-height:1.15;margin-bottom:18px}
+.para .dwa{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,3vw,44px);align-items:start}
+.para .dwa.jeden{grid-template-columns:minmax(0,900px)}
+.para a{display:block}
+.para img{width:100%;max-height:82vh;object-fit:contain;object-position:left top;border-radius:4px}
+.komunikat{padding:24px var(--bok);font-size:20px}
+
+@media(max-width:820px){
+  .wstep{grid-template-columns:1fr}
+  .wstep figure{justify-self:center;width:min(100%,520px)}
+  .gra,.opis{grid-template-columns:minmax(0,1fr)}
+  .opis{order:1}.kartka{order:2}
+  .kartka .rysunki{grid-auto-rows:clamp(120px,36vw,240px)}
+}
+@media(max-width:560px){.para .dwa{grid-template-columns:minmax(0,1fr)}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}

@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="pl">
+<head>
+<title>Gry Maxa</title>
+<meta name="description" content="Gry przeglądarkowe Maxa i jego autorskie szkice.">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<link rel="icon" href="zasoby/ikona.svg" type="image/svg+xml">
+<link rel="stylesheet" href="zasoby/styl.css">
+</head>
+<body>
+<header>
+  <a class="marka" href="index.html" data-t="marka">Gry Maxa</a>
+  <div class="jezyk" role="group" aria-label="Język / Language">
+    <button type="button" data-jezyk="pl" lang="pl" aria-label="Polski">PL</button>
+    <button type="button" data-jezyk="en" lang="en" aria-label="English">EN</button>
+  </div>
+</header>
+<main>
+<section class="wstep">
+  <div class="slowa">
+    <h1 data-t="h1">Nazywam się Max, mam 10&nbsp;lat i&nbsp;tworzę gry.</h1>
+    <p data-t="p1">Wymyślam moje światy i ich mechaniki.</p>
+    <p data-t="p2">Używam Claude + Higgsfield AI, ale w każdej grze sam projektuję postacie i ważne obiekty.</p>
+  </div>
+  <figure>
+    <!-- Szkic i ten sam obiekt z gry. Oba obrazki powinny mieć te same proporcje. -->
+    <div class="porownanie">
+      <img src="gry/legendy-ostrza/szkice/katedra-w-grze.jpg" alt="" width="936" height="1075">
+      <img class="szkic" src="gry/legendy-ostrza/szkice/katedra.jpg" alt="" width="1026" height="1178">
+      <span class="uchwyt" aria-hidden="true"></span>
+      <input type="range" min="0" max="100" value="56" id="suwak" data-aria="suwak" aria-label="Przesuń między szkicem a grą">
+    </div>
+    <figcaption><span data-t="szkic">Mój szkic</span><span data-t="wgrze">W grze</span></figcaption>
+  </figure>
+</section>
+<section class="gry" id="gry">
+  <h2 data-t="gry">Gry</h2>
+  <div id="lista"></div>
+</section>
+</main>
+<noscript><p class="komunikat">Włącz JavaScript, żeby zobaczyć gry. / Turn on JavaScript to see the games.</p></noscript>
+<script src="gry.js"></script>
+<script src="zasoby/strona.js"></script>
+</body>
+</html>
